@@ -1,0 +1,8 @@
+{
+  "name": "ops-practice-project",
+  "private": true,
+  "workspaces": ["frontend", "backend", "shared"],
+  "scripts": {
+    "test": "npm test --workspaces"
+  }
+}
