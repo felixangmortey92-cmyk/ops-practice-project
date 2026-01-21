@@ -1,0 +1,48 @@
+name: Ops Practice CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm install
+
+      # This runs tests across the whole Monorepo using Turborepo
+      - name: Run Tests
+        run: npx turbo run test
+
+  deploy:
+    needs: build-and-test # Only deploy if tests pass!
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy to Plesk via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.127.28.17.57 }}
+          username: ${{ secrets.angmortey }}
+          key: ${{ secrets.@nene.plesk }}
+          script: |
+            cd /var/www/vhosts/yourdomain.com/httpdocs
+            git pull origin main
+            npm install
+            npx turbo run build
+            pm2 restart all || npx pm2 start backend/index.js --name "api"
