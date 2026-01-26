@@ -1,8 +1,24 @@
 {
   "name": "ops-practice-project",
   "private": true,
-  "workspaces": ["frontend", "backend", "shared"],
   "scripts": {
-    "test": "npm test --workspaces"
-  }
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint"
+  },
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared"
+  ],
+  "version": "1.0.0",
+  "description": "For a refresh of Ops skills (CI/CD, Test Automation, Security, Database & API, Plesk deployment, Turborepo/Monorepo) using one integrated project",
+  "main": "index.js",
+  "devDependencies": {
+    "turbo": "^2.7.6"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
